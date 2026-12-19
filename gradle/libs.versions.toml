@@ -3,7 +3,7 @@ slf4j-version = "2.0.20"
 log4j2-version = "2.26.1"
 sshj-version = "0.50.0"
 picocli-version = "4.7.7"
-jackson-version = "2.23.0"
+jackson-version = "3.3.1"
 commons-io-version = "2.22.0"
 progressbar-version = "0.10.2"
 jspecify-version = "1.0.1"
@@ -24,10 +24,10 @@ log4j2-slf4j = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl" 
 log4j2-json = { group = "org.apache.logging.log4j", name = "log4j-layout-template-json" }
 sshj = { group = "com.hierynomus", name = "sshj", version.ref = "sshj-version" }
 picocli = { group = "info.picocli", name = "picocli", version.ref = "picocli-version" }
-jacksonBom = { group = "com.fasterxml.jackson", name = "jackson-bom", version.ref = "jackson-version" }
-jackson-core = { group = "com.fasterxml.jackson.core", name = "jackson-core" }
+jacksonBom = { group = "tools.jackson", name = "jackson-bom", version.ref = "jackson-version" }
+jackson-core = { group = "tools.jackson.core", name = "jackson-core" }
 jackson-annotations = { group = "com.fasterxml.jackson.core", name = "jackson-annotations" }
-jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind" }
+jackson-databind = { group = "tools.jackson.core", name = "jackson-databind" }
 commonsIo = { group = "commons-io", name = "commons-io", version.ref = "commons-io-version" }
 commonsCollections = { group = "org.apache.commons", name = "commons-collections4", version.ref = "commons-collections-version" }
 progressbar = { group = "me.tongfei", name = "progressbar", version.ref = "progressbar-version" }

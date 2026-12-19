@@ -5,9 +5,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectReader;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -47,7 +47,7 @@ public class Settings{
 			try(var fis = new FileInputStream(path.toFile())){
 				return Optional.ofNullable(objectReader.readValue(fis));
 			}
-			catch(IOException e){
+			catch(IOException | JacksonException e){
 				log.error("Failed to read settings in {}", path, e);
 			}
 		}
@@ -55,13 +55,13 @@ public class Settings{
 	}
 	
 	static{
-		var mapper = new ObjectMapper();
-		mapper.setVisibility(mapper.getSerializationConfig().getDefaultVisibilityChecker()
-				.withFieldVisibility(JsonAutoDetect.Visibility.ANY)
-				.withGetterVisibility(JsonAutoDetect.Visibility.NONE)
-				.withSetterVisibility(JsonAutoDetect.Visibility.NONE)
-				.withCreatorVisibility(JsonAutoDetect.Visibility.NONE));
-		mapper.enable(SerializationFeature.INDENT_OUTPUT);
+		var mapper = JsonMapper.builder()
+				.changeDefaultVisibility(v -> v
+						.withFieldVisibility(JsonAutoDetect.Visibility.ANY)
+						.withGetterVisibility(JsonAutoDetect.Visibility.NONE)
+						.withSetterVisibility(JsonAutoDetect.Visibility.NONE)
+						.withCreatorVisibility(JsonAutoDetect.Visibility.NONE))
+				.build();
 		objectReader = mapper.readerFor(Settings.class);
 	}
 }
